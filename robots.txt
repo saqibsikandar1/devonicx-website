@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://devonicx.com/sitemap.xml
+Sitemap: https://www.devonicx.com/sitemap.xml

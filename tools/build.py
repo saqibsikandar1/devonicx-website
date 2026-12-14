@@ -6,7 +6,7 @@ from icons import i
 from services_data import SERVICES
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SITE = "https://devonicx.com"
+SITE = "https://www.devonicx.com"
 PHONE = "+92 308 0708887"
 PHONE_LINK = "+923080708887"
 WA_LINK = "https://wa.me/923080708887"
