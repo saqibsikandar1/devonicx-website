@@ -21,6 +21,10 @@ COMPANY = [("about-us", "About Us", "users"), ("how-we-work", "How We Work", "se
 def esc(s): return html.escape(s, quote=True)
 
 # Photos: free to use under the Unsplash License (https://unsplash.com/license)
+def local(name, alt, cls="", eager=False):
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="/assets/img/team/{name}.jpg" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" decoding="async">'
+
 def photo(pid, alt, w=1200, h=None, cls="", eager=False):
     hh = f"&h={h}" if h else ""
     src = f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w={w}{hh}&q=75"
@@ -188,7 +192,7 @@ def home():
 </div></section>
 
 <section class="section"><div class="container split">
-<div class="reveal"><div class="media-card">{photo("photo-1519389950473-47ba0277781c", "Team working together on laptops in an office", 1000, 760)}<div class="float-badge"><span class="ic">{i("trophy")}</span><div><strong>100%</strong><span>Commitment to quality</span></div></div></div></div>
+<div class="reveal"><div class="media-card">{local("team-lake-1", "The Devonicx team on their 2026 trip to Naran")}<div class="float-badge"><span class="ic">{i("users")}</span><div><strong>One team</strong><span>Building together at Devonicx</span></div></div></div></div>
 <div class="reveal"><span class="eyebrow">Who We Are</span><h2>Turning your ideas into reality</h2>
 <p>Devonicx is a full-service software development company. We bring strategy, design and engineering together under one roof, so you have one reliable partner from the first idea to launch and beyond.</p>
 <p>Whether you're a startup validating a new product or an established business modernising its systems, we build digital solutions that are fast, secure and made to scale.</p>
@@ -310,7 +314,7 @@ def about():
 <div class="reveal"><span class="eyebrow">Our Story</span><h2>A peek behind the curtain</h2>
 <p>Devonicx started with a simple belief: great software should be accessible to every business, not just the largest ones. We combine thoughtful design, solid engineering and honest communication to deliver products our clients are proud of.</p>
 <p>Today our team partners with startups, SMEs and enterprises to design, build and grow digital products, from websites and mobile apps to custom platforms and AI-powered tools.</p></div>
-<div class="reveal"><div class="media-card">{photo("photo-1521737852567-6949f3f9f2b5", "Team discussing a project around a table", 1000, 760)}</div></div>
+<div class="reveal"><div class="media-card">{local("team-rafting-crew", "Devonicx team members ready for river rafting in Naran")}</div></div>
 </div></section>
 <section class="section soft"><div class="container">{head2("Purpose", "We simplify the complex")}
 {cards([("rocket","Our Mission","To help businesses grow by delivering reliable, high-quality digital solutions with transparency and care."),("eye","Our Vision","To be a trusted global technology partner known for craftsmanship, innovation and long-term relationships."),("flag","Our Goals","To deliver measurable value on every project, keep learning and build a team that loves its work.")])}
@@ -396,12 +400,15 @@ def life():
              ("trophy", "Recognition", "Great work gets noticed and rewarded."),
              ("users", "Team Events", "Celebrations, outings and team activities throughout the year."),
              ("rocket", "Meaningful Work", "Build real products for clients around the world.")]
-    gal = [("tall", "Team celebrations", "photo-1758691737138-7b9b1884b1db"), ("", "Hackathons", "photo-1629904853716-f0bc54eea481"), ("", "Learning sessions", "photo-1517048676732-d65bc937f952"),
-           ("wide", "Team huddles", "photo-1758873268933-e0765262e58d"), ("", "Planning together", "photo-1568992687947-868a62a9f521"), ("", "Celebrating wins", "photo-1690192123455-6337e6db4179")]  # Stock photos: replace with real Devonicx team photos when available
-    gh = "".join(f'<div class="g {c} reveal">{photo(pid, t, 900)}<span class="cap">{t}</span></div>' for c, t, pid in gal)
+    gal = [("tall", "Rafting the river, Naran 2026", "team-rafting-boat"), ("wide", "Team trip to Naran, 2026", "team-lake-1"), ("", "Rafting day in Naran", "team-rafting-cheer"),
+           ("", "Suited up and ready", "team-rafting-crew"), ("wide", "Making memories in Naran", "team-lake-2")]  # Real Devonicx team photos
+    gh = "".join(f'<div class="g {c} reveal">{local(n, t)}<span class="cap">{t}</span></div>' for c, t, n in gal)
     body = f"""{banner("Life at Devonicx", "We're a team that loves building great software and growing together.", '<a href="/about-us">Company</a> / Life at Devonicx', actions=False)}
-<section class="section"><div class="container">{head2("Culture", "Why our team loves working here")}{cards(perks)}</div></section>
-<section class="section soft"><div class="container">{head2("Moments", "Moments that matter")}<div class="gallery">{gh}</div></div></section>
+<section class="section"><div class="container split">
+<div class="reveal"><span class="eyebrow">Our Team</span><h2>Work hard, explore together</h2><p>At Devonicx we believe great products come from a team that trusts each other. Beyond the code and the client calls, we take time to recharge, travel and celebrate together, like our 2026 team trip to Naran, rafting the river and exploring the mountain lakes.</p></div>
+<div class="reveal"><div class="media-card">{local("team-rafting-cheer", "Devonicx team cheering on a rafting boat")}</div></div></div></section>
+<section class="section soft"><div class="container">{head2("Culture", "Why our team loves working here")}{cards(perks)}</div></section>
+<section class="section"><div class="container">{head2("Moments", "Moments that matter")}<div class="gallery">{gh}</div></div></section>
 {cta("Want to work with us?", f"We're always happy to hear from talented people. Send your CV to {EMAIL}.", "Get in Touch")}"""
     return page("life-at-devonicx", "Life at Devonicx", "Culture, perks and moments from the Devonicx team.", body, "company")
 
