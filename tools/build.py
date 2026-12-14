@@ -20,6 +20,25 @@ COMPANY = [("about-us", "About Us", "users"), ("how-we-work", "How We Work", "se
 
 def esc(s): return html.escape(s, quote=True)
 
+# Photos: free to use under the Unsplash License (https://unsplash.com/license)
+def photo(pid, alt, w=1200, h=None, cls="", eager=False):
+    hh = f"&h={h}" if h else ""
+    src = f"https://images.unsplash.com/{pid}?auto=format&fit=crop&w={w}{hh}&q=75"
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{src}" alt="{esc(alt)}" loading="{"eager" if eager else "lazy"}" decoding="async">'
+
+SERVICE_PHOTOS = {
+ "web-design-development": ("photo-1607706189992-eae578626c86", "Code editor showing a web page being built"),
+ "custom-software-development": ("photo-1629904853893-c2c8981a1dc5", "Two developers working on code at their monitors"),
+ "mobile-app-development": ("photo-1551650975-87deedd944c3", "Smartphone showing a mobile app dashboard"),
+ "graphic-design-branding": ("photo-1626785774573-4b799315345d", "Designer workstation with a large monitor"),
+ "user-interface-design-ui-ux": ("photo-1587440871875-191322ee64b0", "Designer sketching app wireframes on paper"),
+ "digital-marketing": ("photo-1460925895917-afdab827c52f", "Laptop showing marketing analytics charts"),
+ "ai-machine-learning": ("photo-1677442135703-1787eea5ce01", "Circuit board with a glowing brain illustrating AI"),
+ "search-engine-optimization": ("photo-1551288049-bebda4e38f71", "Performance analytics graphs on a laptop screen"),
+ "software-quality-assurance": ("photo-1515879218367-8466d910aaa4", "Computer screen full of code under review"),
+}
+
 def head(title, desc, path):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -135,45 +154,6 @@ PROCESS = [("Discovery & Requirements", "We learn your goals, users and constrai
 def steps(items):
     return '<div class="steps">' + "".join(f'<div class="step reveal"><div class="num">{n:02d}</div><h3>{t}</h3><p>{d}</p></div>' for n, (t, d) in enumerate(items, 1)) + "</div>"
 
-# ---------- SVG illustrations (original) ----------
-HERO_SVG = """<svg viewBox="0 0 560 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a code editor and analytics dashboard">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1ED992"/><stop offset="1" stop-color="#5be8b5"/></linearGradient></defs>
-<rect x="40" y="40" width="400" height="290" rx="18" fill="#fff"/>
-<rect x="40" y="40" width="400" height="40" rx="18" fill="#eef3f9"/><rect x="40" y="62" width="400" height="18" fill="#eef3f9"/>
-<circle cx="66" cy="60" r="6" fill="#ff6b6b"/><circle cx="86" cy="60" r="6" fill="#ffc542"/><circle cx="106" cy="60" r="6" fill="#1ED992"/>
-<g font-family="monospace" font-size="13">
-<rect x="64" y="102" width="70" height="10" rx="5" fill="#25426C"/><rect x="142" y="102" width="110" height="10" rx="5" fill="#1ED992"/>
-<rect x="84" y="126" width="90" height="10" rx="5" fill="#9fb1c9"/><rect x="182" y="126" width="140" height="10" rx="5" fill="#25426C"/>
-<rect x="84" y="150" width="160" height="10" rx="5" fill="#1ED992" opacity=".6"/><rect x="252" y="150" width="60" height="10" rx="5" fill="#9fb1c9"/>
-<rect x="104" y="174" width="120" height="10" rx="5" fill="#25426C" opacity=".8"/><rect x="232" y="174" width="80" height="10" rx="5" fill="#1ED992"/>
-<rect x="104" y="198" width="200" height="10" rx="5" fill="#9fb1c9"/>
-<rect x="84" y="222" width="70" height="10" rx="5" fill="#25426C"/>
-<rect x="64" y="246" width="40" height="10" rx="5" fill="#9fb1c9"/>
-<rect x="64" y="280" width="140" height="30" rx="15" fill="url(#g1)"/></g>
-<rect x="300" y="190" width="230" height="200" rx="18" fill="#1b3152" stroke="rgba(255,255,255,.12)"/>
-<text x="322" y="224" fill="#c3d0e2" font-family="sans-serif" font-size="13" font-weight="700">Growth</text>
-<text x="322" y="252" fill="#fff" font-family="sans-serif" font-size="24" font-weight="800">+128%</text>
-<polyline points="322,350 360,330 392,338 424,300 456,310 500,262" fill="none" stroke="#1ED992" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<g fill="#1ED992" opacity=".25"><rect x="322" y="360" width="22" height="12" rx="3"/><rect x="354" y="352" width="22" height="20" rx="3"/><rect x="386" y="346" width="22" height="26" rx="3"/><rect x="418" y="336" width="22" height="36" rx="3"/><rect x="450" y="324" width="22" height="48" rx="3"/><rect x="482" y="310" width="22" height="62" rx="3"/></g>
-<rect x="0" y="300" width="150" height="120" rx="16" fill="#fff"/>
-<rect x="18" y="318" width="40" height="40" rx="10" fill="#e8fbf3"/><path d="M30 338l6 6 12-12" stroke="#14b97a" stroke-width="3" fill="none" stroke-linecap="round"/>
-<rect x="18" y="370" width="110" height="9" rx="4.5" fill="#25426C"/><rect x="18" y="388" width="80" height="9" rx="4.5" fill="#c8d3e1"/>
-<circle cx="490" cy="70" r="46" fill="url(#g1)"/><path d="M474 70l10 10 22-22" stroke="#14243c" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>"""
-
-def team_svg():
-    return """<svg viewBox="0 0 600 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of a team collaborating">
-<rect width="600" height="440" fill="#eef3f9"/>
-<circle cx="480" cy="90" r="120" fill="#1ED992" opacity=".18"/><circle cx="90" cy="380" r="110" fill="#25426C" opacity=".1"/>
-<rect x="150" y="110" width="300" height="190" rx="14" fill="#fff" stroke="#d5deea"/>
-<rect x="170" y="130" width="120" height="12" rx="6" fill="#25426C"/><rect x="170" y="154" width="200" height="10" rx="5" fill="#c8d3e1"/>
-<rect x="170" y="184" width="80" height="90" rx="10" fill="#e8fbf3"/><rect x="262" y="204" width="80" height="70" rx="10" fill="#1ED992" opacity=".6"/><rect x="354" y="164" width="76" height="110" rx="10" fill="#25426C" opacity=".85"/>
-<rect x="270" y="300" width="60" height="30" fill="#c8d3e1"/><rect x="220" y="328" width="160" height="10" rx="5" fill="#9fb1c9"/>
-<g><circle cx="100" cy="230" r="34" fill="#25426C"/><rect x="58" y="268" width="84" height="110" rx="40" fill="#25426C"/><circle cx="100" cy="230" r="26" fill="#f2c9a5"/></g>
-<g><circle cx="500" cy="230" r="34" fill="#14243c"/><rect x="458" y="268" width="84" height="110" rx="40" fill="#1ED992"/><circle cx="500" cy="232" r="26" fill="#c98e63"/></g>
-<rect x="0" y="378" width="600" height="62" fill="#dfe7f1"/>
-</svg>"""
-
 # ---------- HOME ----------
 def home():
     services6 = [(s["icon"], s["name"], s["short"], "/" + s["slug"]) for s in SERVICES[:6]]
@@ -186,7 +166,8 @@ def home():
            ("H.Z.", "Project Manager, Healthcare Startup", "Their QA process caught issues we would have missed. Our release went out without a single critical bug.")]  # PLACEHOLDER testimonials
     tcards = "".join(f'<div class="t-card"><div class="stars">★★★★★</div><blockquote>“{q}”</blockquote><div class="t-person"><div class="avatar">{n[0]}{n[2]}</div><div><strong>{n}</strong><span>{r}</span></div></div></div>' for n, r, q in tst)
     posts = blog_posts()[:3]
-    logos = "".join(f'<div class="logo-ph reveal">CLIENT LOGO</div>' for _ in range(12))  # PLACEHOLDER client logos
+    tech = ["React", "Next.js", "Node.js", "Laravel", "Python", "Flutter", "React Native", "WordPress", "Shopify", "Figma", "AWS", "Google Cloud"]
+    logos = "".join(f'<div class="logo-ph reveal">{t}</div>' for t in tech)  # Swap for real client logos when available
     why = [("users", "Dedicated, skilled team", "Designers, developers and QA engineers who work as an extension of your team."),
            ("chat", "Transparent communication", "A single point of contact, weekly updates and full visibility into progress."),
            ("zap", "On-time delivery", "Agile sprints and clear milestones keep projects on schedule and on budget."),
@@ -201,11 +182,13 @@ def home():
 <div class="actions"><a class="btn btn-primary" href="/contact-us">Get a Free 30-Minute Consultation {i("arrow")}</a><a class="btn btn-outline" href="/services">Explore Services</a></div>
 <div class="hero-badges"><div><strong>50+</strong><span>Projects delivered</span></div><div><strong>98%</strong><span>Client satisfaction</span></div><div><strong>24/7</strong><span>Support</span></div></div>
 </div>
-<div class="hero-art reveal in">{HERO_SVG}</div>
+<div class="hero-art reveal in"><div class="hero-photo">{photo("photo-1522071820081-009f0129c71c", "Software team collaborating around laptops", 1000, 800, eager=True)}
+<div class="hp-badge hp-1"><span class="ic">{i("rocket")}</span><div><strong>Launch faster</strong><span>Agile sprints, weekly demos</span></div></div>
+<div class="hp-badge hp-2"><span class="ic">{i("chart")}</span><div><strong>+128%</strong><span>Average traffic growth</span></div></div></div></div>
 </div></section>
 
 <section class="section"><div class="container split">
-<div class="reveal"><div class="media-card">{team_svg()}<div class="float-badge"><span class="ic">{i("trophy")}</span><div><strong>100%</strong><span>Commitment to quality</span></div></div></div></div>
+<div class="reveal"><div class="media-card">{photo("photo-1519389950473-47ba0277781c", "Team working together on laptops in an office", 1000, 760)}<div class="float-badge"><span class="ic">{i("trophy")}</span><div><strong>100%</strong><span>Commitment to quality</span></div></div></div></div>
 <div class="reveal"><span class="eyebrow">Who We Are</span><h2>Turning your ideas into reality</h2>
 <p>Devonicx is a full-service software development company. We bring strategy, design and engineering together under one roof, so you have one reliable partner from the first idea to launch and beyond.</p>
 <p>Whether you're a startup validating a new product or an established business modernising its systems, we build digital solutions that are fast, secure and made to scale.</p>
@@ -252,7 +235,7 @@ def home():
 </div></section>
 
 <section class="section"><div class="container">
-{head2("Clients", "Our valued clients", "Businesses that trust Devonicx with their digital growth.")}
+{head2("Technologies", "Technologies we work with", "Modern, proven tools behind every product we build.")}
 <div class="logos">{logos}</div>
 </div></section>
 {cta()}
@@ -262,17 +245,16 @@ def home():
 
 # ---------- BLOG ----------
 def blog_posts():
-    return [("Dec 10, 2026", "Web Development", "How to choose the right tech stack for your next web project", "A practical guide to weighing performance, cost, hiring and long-term maintenance when picking frameworks.", "code", "#25426C,#1ED992"),
-            ("Nov 18, 2026", "AI", "5 practical ways small businesses can use AI today", "From customer support assistants to document automation, here are AI use cases that pay off quickly.", "brain", "#14243c,#25426C"),
-            ("Oct 27, 2026", "Mobile Apps", "Native vs cross-platform apps: what's best for your business?", "We compare cost, speed, performance and user experience to help you make the right call.", "mobile", "#1ED992,#14b97a"),
-            ("Oct 02, 2026", "SEO", "Technical SEO checklist for a faster, higher-ranking website", "Core Web Vitals, indexing, structured data and more: the fixes that move the needle.", "search", "#25426C,#5be8b5"),
-            ("Sep 12, 2026", "Branding", "Why a consistent brand identity builds customer trust", "How colours, typography and tone work together to make your business memorable.", "palette", "#14243c,#1ED992"),
-            ("Aug 21, 2026", "QA", "Manual vs automated testing: finding the right balance", "When to rely on human testers, when to automate, and how to combine both.", "bug", "#1b3152,#25426C")]
+    return [("Dec 10, 2026", "Web Development", "How to choose the right tech stack for your next web project", "A practical guide to weighing performance, cost, hiring and long-term maintenance when picking frameworks.", "photo-1587620962725-abab7fe55159", "Laptop with code on screen"),
+            ("Nov 18, 2026", "AI", "5 practical ways small businesses can use AI today", "From customer support assistants to document automation, here are AI use cases that pay off quickly.", "photo-1697577418970-95d99b5a55cf", "AI chip concept"),
+            ("Oct 27, 2026", "Mobile Apps", "Native vs cross-platform apps: what's best for your business?", "We compare cost, speed, performance and user experience to help you make the right call.", "photo-1767449441925-737379bc2c4d", "Mobile app interface designs"),
+            ("Oct 02, 2026", "SEO", "Technical SEO checklist for a faster, higher-ranking website", "Core Web Vitals, indexing, structured data and more: the fixes that move the needle.", "photo-1666875753105-c63a6f3bdc86", "Website analytics dashboard"),
+            ("Sep 12, 2026", "Branding", "Why a consistent brand identity builds customer trust", "How colours, typography and tone work together to make your business memorable.", "photo-1658863025658-4a259cc68fc9", "Brand design books and print samples"),
+            ("Aug 21, 2026", "QA", "Manual vs automated testing: finding the right balance", "When to rely on human testers, when to automate, and how to combine both.", "photo-1607799279861-4dd421887fb3", "Laptop screen displaying code")]
 
 def post_card(p):
-    d, tag, t, ex, ic, g = p
-    a, b = g.split(",")
-    return f'<article class="post reveal"><div class="thumb" style="background:linear-gradient(135deg,{a},{b})">{i(ic)}</div><div class="body"><div class="meta"><span class="tag">{tag}</span><span>{d}</span></div><h3>{t}</h3><p>{ex}</p><a class="link-arrow" href="/contact-us">Continue reading {i("arrow")}</a></div></article>'
+    d, tag, t, ex, pid, alt = p
+    return f'<article class="post reveal"><div class="thumb">{photo(pid, alt, 800, 450)}</div><div class="body"><div class="meta"><span class="tag">{tag}</span><span>{d}</span></div><h3>{t}</h3><p>{ex}</p><a class="link-arrow" href="/contact-us">Continue reading {i("arrow")}</a></div></article>'
 
 def blog():
     body = banner("Blog & Insights", "Ideas, guides and industry trends from the Devonicx team.", "Blog", actions=False) + \
@@ -296,7 +278,7 @@ def service_page(s):
 <div class="reveal"><span class="eyebrow">{s["name"]}</span><h2>{s["short"]}</h2><p>{s["intro"]}</p>
 <ul class="checks"><li>{i("check")}Dedicated project manager and weekly progress demos</li><li>{i("check")}Transparent pricing with clear milestones</li><li>{i("check")}Support and maintenance after launch</li></ul>
 <div style="margin-top:30px"><a class="btn btn-primary" href="/contact-us">Talk to an Expert {i("arrow")}</a></div></div>
-<div class="reveal"><div class="media-card">{team_svg()}<div class="float-badge"><span class="ic">{i(s["icon"])}</span><div><strong>{s["name"].split(" ")[0]}</strong><span>Experts at Devonicx</span></div></div></div></div>
+<div class="reveal"><div class="media-card">{photo(SERVICE_PHOTOS[s["slug"]][0], SERVICE_PHOTOS[s["slug"]][1], 1000, 760)}<div class="float-badge"><span class="ic">{i(s["icon"])}</span><div><strong>{s["name"].split(" ")[0]}</strong><span>Experts at Devonicx</span></div></div></div></div>
 </div></section>
 <section class="section soft"><div class="container">{head2("What We Offer", f"Our {s['name'].lower()} services")}{cards(s["offer"], "g3")}</div></section>
 <section class="section navy"><div class="container">{head2("Why Choose Us", "What makes Devonicx different")}{cards(s["why"], "g3", dark=True)}</div></section>
@@ -328,7 +310,7 @@ def about():
 <div class="reveal"><span class="eyebrow">Our Story</span><h2>A peek behind the curtain</h2>
 <p>Devonicx started with a simple belief: great software should be accessible to every business, not just the largest ones. We combine thoughtful design, solid engineering and honest communication to deliver products our clients are proud of.</p>
 <p>Today our team partners with startups, SMEs and enterprises to design, build and grow digital products, from websites and mobile apps to custom platforms and AI-powered tools.</p></div>
-<div class="reveal"><div class="media-card">{team_svg()}</div></div>
+<div class="reveal"><div class="media-card">{photo("photo-1521737852567-6949f3f9f2b5", "Team discussing a project around a table", 1000, 760)}</div></div>
 </div></section>
 <section class="section soft"><div class="container">{head2("Purpose", "We simplify the complex")}
 {cards([("rocket","Our Mission","To help businesses grow by delivering reliable, high-quality digital solutions with transparency and care."),("eye","Our Vision","To be a trusted global technology partner known for craftsmanship, innovation and long-term relationships."),("flag","Our Goals","To deliver measurable value on every project, keep learning and build a team that loves its work.")])}
@@ -364,7 +346,7 @@ def how_we_work():
     body = f"""{banner("How We Work", "Great results come from focus, planning and close collaboration. Here's how we turn your ideas into working products.", '<a href="/about-us">Company</a> / How We Work')}
 <section class="section"><div class="container split">
 <div class="reveal"><span class="eyebrow">Our Approach</span><h2>Strategic, detail-focused and transparent</h2><p>We blend proven engineering practices with an agile mindset. You'll always know what we're working on, why it matters and what comes next.</p><p>Our cross-functional teams of designers, developers and QA engineers collaborate closely with you to deliver software that is reliable, scalable and aligned with your business goals.</p></div>
-<div class="reveal"><div class="media-card">{team_svg()}</div></div></div></section>
+<div class="reveal"><div class="media-card">{photo("photo-1542744173-8e7e53415bb0", "Team lead presenting a plan in a meeting", 1000, 760)}</div></div></div></section>
 <section class="section soft"><div class="container">{head2("Principles", "What guides every project")}{cards(principles, "g3")}</div></section>
 <section class="section"><div class="container">{head2("Process", "How we bring ideas to life", "A nine-stage process designed for clarity, quality and speed.")}{steps(nine)}</div></section>
 {cta("Let's plan the next step together", "Schedule a free meeting with our team to discuss your project.", "Schedule a Meeting")}
@@ -414,9 +396,9 @@ def life():
              ("trophy", "Recognition", "Great work gets noticed and rewarded."),
              ("users", "Team Events", "Celebrations, outings and team activities throughout the year."),
              ("rocket", "Meaningful Work", "Build real products for clients around the world.")]
-    gal = [("tall", "Team celebrations", "users", "#25426C,#14243c"), ("", "Hackathons", "code", "#1ED992,#14b97a"), ("", "Learning sessions", "book", "#25426C,#1ED992"),
-           ("wide", "Annual team trip", "camera", "#14243c,#25426C"), ("", "Coffee & ideas", "coffee", "#1ED992,#25426C"), ("", "Awards night", "trophy", "#1b3152,#1ED992")]  # PLACEHOLDER: replace with real team photos
-    gh = "".join(f'<div class="g {c} reveal" style="background:linear-gradient(135deg,{g.split(",")[0]},{g.split(",")[1]})"><div>{i(ic)}{t}</div></div>' for c, t, ic, g in gal)
+    gal = [("tall", "Team celebrations", "photo-1758691737138-7b9b1884b1db"), ("", "Hackathons", "photo-1629904853716-f0bc54eea481"), ("", "Learning sessions", "photo-1517048676732-d65bc937f952"),
+           ("wide", "Team huddles", "photo-1758873268933-e0765262e58d"), ("", "Planning together", "photo-1568992687947-868a62a9f521"), ("", "Celebrating wins", "photo-1690192123455-6337e6db4179")]  # Stock photos: replace with real Devonicx team photos when available
+    gh = "".join(f'<div class="g {c} reveal">{photo(pid, t, 900)}<span class="cap">{t}</span></div>' for c, t, pid in gal)
     body = f"""{banner("Life at Devonicx", "We're a team that loves building great software and growing together.", '<a href="/about-us">Company</a> / Life at Devonicx', actions=False)}
 <section class="section"><div class="container">{head2("Culture", "Why our team loves working here")}{cards(perks)}</div></section>
 <section class="section soft"><div class="container">{head2("Moments", "Moments that matter")}<div class="gallery">{gh}</div></div></section>
