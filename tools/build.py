@@ -11,8 +11,8 @@ PHONE = "+92 308 0708887"
 PHONE_LINK = "+923080708887"
 WA_LINK = "https://wa.me/923080708887"
 EMAIL = "contact@devonicx.com"
-ADDRESS = "Pakistan"  # PLACEHOLDER: full office address
-SOCIAL = [("facebook", "#"), ("linkedin", "#"), ("instagram", "#"), ("x", "#"), ("youtube", "#")]  # PLACEHOLDER: social URLs
+ADDRESS = "Lahore, Pakistan"  # add full street address when available
+SOCIAL = [("facebook", "https://www.facebook.com/p/Devonicx-61575557917261/"), ("instagram", "https://www.instagram.com/devonicx0/")]  # add LinkedIn, X, YouTube when available
 
 COMPANY = [("about-us", "About Us", "users"), ("how-we-work", "How We Work", "settings"),
            ("partner-with-us", "Partner With Us", "handshake"), ("engagement-model", "Engagement Models", "briefcase"),
